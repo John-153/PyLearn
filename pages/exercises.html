@@ -4,10 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exercises — PyLearn</title>
+    <meta
+      name="description"
+      content="Practice Python fundamentals with interactive quizzes, coding challenges, and output prediction."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/lessons.css" />
   </head>
-  <body>
+  <body class="exercises-page">
     <header class="topbar">
       <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
       <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
@@ -27,21 +37,157 @@
       </div>
     </header>
 
-    <main class="directory-page">
-      <section class="directory-header">
-        <p class="eyebrow">PRACTICE</p>
-        <h1>Python Exercises</h1>
-        <p>Small challenges to help you apply each concept.</p>
+    <main class="directory-page exercises-main">
+      <section class="directory-header exercises-intro">
+        <p class="eyebrow">PRACTICE YOUR SKILLS</p>
+        <h1>Test Your Python Knowledge</h1>
+        <p>Practice what you've learned through interactive quizzes, coding challenges and output prediction exercises.</p>
       </section>
-      <section class="lesson-grid exercise-grid">
-        <article><span>01</span><h2>Hello, Python</h2><p>Use <code>print()</code> to display a message.</p></article>
-        <article><span>02</span><h2>Variables</h2><p>Create variables for a name and age.</p></article>
-        <article><span>03</span><h2>Operators</h2><p>Calculate a total from two numbers.</p></article>
-        <article><span>04</span><h2>Conditionals</h2><p>Check whether a number is positive.</p></article>
-        <article><span>05</span><h2>Loops</h2><p>Print the numbers from 1 to 10.</p></article>
-        <article><span>06</span><h2>Functions</h2><p>Write a function that adds two values.</p></article>
+
+      <nav class="exercise-category-grid" aria-label="Exercise categories">
+        <a class="exercise-category-card" href="#multiple-choice">
+          <span class="exercise-category-icon" aria-hidden="true">?</span>
+          <h2>Multiple Choice Quizzes</h2>
+          <p>Check your understanding of Python fundamentals with ten questions that build from beginner to intermediate.</p>
+          <span class="exercise-category-action">Start the quiz <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="exercise-category-card" href="#coding-challenges">
+          <span class="exercise-category-icon is-yellow" aria-hidden="true">&lt;/&gt;</span>
+          <h2>Coding Challenges</h2>
+          <p>Practice writing small programs. Each challenge includes an objective and an example input and output.</p>
+          <span class="exercise-category-action">View challenges <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="exercise-category-card" href="#output-prediction">
+          <span class="exercise-category-icon is-mixed" aria-hidden="true">↗</span>
+          <h2>Predict the Output</h2>
+          <p>Read a short Python snippet, choose what it prints, and learn why that result appears.</p>
+          <span class="exercise-category-action">Try output questions <span aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+
+      <section class="exercise-levels" aria-labelledby="exercise-levels-title">
+        <div class="exercise-section-heading">
+          <p class="eyebrow">FIND YOUR NEXT STEP</p>
+          <h2 id="exercise-levels-title">Choose a difficulty</h2>
+        </div>
+        <div class="exercise-level-grid">
+          <article class="exercise-level-card">
+            <div class="exercise-level-title"><h3>Beginner</h3><span class="level-pill">Available</span></div>
+            <p>Start with five coding challenges, five quiz questions, and three output predictions.</p>
+          </article>
+          <article class="exercise-level-card">
+            <div class="exercise-level-title"><h3>Intermediate</h3><span class="level-pill">Available</span></div>
+            <p>Continue with five quiz questions and two output predictions covering conditions, loops, and functions.</p>
+          </article>
+          <article class="exercise-level-card is-coming-soon">
+            <div class="exercise-level-title"><h3>Advanced</h3><span class="level-pill is-upcoming">Coming soon</span></div>
+            <p>Advanced exercises are not available yet. We will add them when the activities are ready.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="exercise-section" id="multiple-choice" aria-labelledby="multiple-choice-title">
+        <div class="exercise-section-heading">
+          <p class="eyebrow">10 QUESTIONS · BEGINNER TO INTERMEDIATE</p>
+          <h2 id="multiple-choice-title">Multiple Choice Quizzes</h2>
+          <p>Choose an answer, check the explanation, then continue. Your latest score is saved in this browser.</p>
+        </div>
+        <article class="quiz-card" data-quiz="fundamentals" aria-labelledby="fundamentals-quiz-title">
+          <div class="quiz-card-heading">
+            <div>
+              <p class="eyebrow">PYTHON FUNDAMENTALS</p>
+              <h3 id="fundamentals-quiz-title">Fundamentals Check</h3>
+            </div>
+            <span class="quiz-mark" aria-hidden="true">01</span>
+          </div>
+          <div class="quiz-status-row">
+            <p data-quiz-progress aria-live="polite">Loading question…</p>
+            <p data-quiz-score aria-live="polite">Score: 0</p>
+          </div>
+          <div class="quiz-content" data-quiz-content></div>
+          <div class="quiz-controls">
+            <button class="quiz-button quiz-check" type="button" data-quiz-action="check" disabled>Check answer</button>
+            <button class="quiz-button quiz-next" type="button" data-quiz-action="next" hidden>Next question</button>
+          </div>
+          <p class="quiz-feedback" data-quiz-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p class="quiz-noscript">Enable JavaScript to take this interactive quiz.</p></noscript>
+        </article>
+      </section>
+
+      <section class="exercise-section" id="coding-challenges" aria-labelledby="coding-challenges-title">
+        <div class="exercise-section-heading">
+          <p class="eyebrow">5 BEGINNER EXERCISES</p>
+          <h2 id="coding-challenges-title">Coding Challenges</h2>
+          <p>Write each solution in your own Python editor. Code execution is not available on this page.</p>
+        </div>
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <div class="challenge-card-top"><span class="exercise-number">01</span><span class="level-pill">Beginner</span></div>
+            <h3>Print Hello World</h3>
+            <p class="challenge-problem">Write a program that displays <code>Hello, world!</code>.</p>
+            <p class="challenge-objective"><strong>Learn:</strong> Display text with <code>print()</code>.</p>
+            <dl class="challenge-examples"><div><dt>Example input</dt><dd>None</dd></div><div><dt>Expected output</dt><dd><code>Hello, world!</code></dd></div></dl>
+          </article>
+          <article class="challenge-card">
+            <div class="challenge-card-top"><span class="exercise-number">02</span><span class="level-pill">Beginner</span></div>
+            <h3>Add Two Numbers</h3>
+            <p class="challenge-problem">Store two numbers and display their sum.</p>
+            <p class="challenge-objective"><strong>Learn:</strong> Use variables and the addition operator.</p>
+            <dl class="challenge-examples"><div><dt>Example input</dt><dd><code>4</code> and <code>6</code></dd></div><div><dt>Expected output</dt><dd><code>10</code></dd></div></dl>
+          </article>
+          <article class="challenge-card">
+            <div class="challenge-card-top"><span class="exercise-number">03</span><span class="level-pill">Beginner</span></div>
+            <h3>Classify a Number</h3>
+            <p class="challenge-problem">Decide whether a number is positive, negative, or zero.</p>
+            <p class="challenge-objective"><strong>Learn:</strong> Make decisions with <code>if</code>, <code>elif</code>, and <code>else</code>.</p>
+            <dl class="challenge-examples"><div><dt>Example input</dt><dd><code>-3</code></dd></div><div><dt>Expected output</dt><dd><code>negative</code></dd></div></dl>
+          </article>
+          <article class="challenge-card">
+            <div class="challenge-card-top"><span class="exercise-number">04</span><span class="level-pill">Beginner</span></div>
+            <h3>Find the Larger Number</h3>
+            <p class="challenge-problem">Compare two different numbers and display the larger one.</p>
+            <p class="challenge-objective"><strong>Learn:</strong> Combine comparisons with conditional statements.</p>
+            <dl class="challenge-examples"><div><dt>Example input</dt><dd><code>12</code> and <code>8</code></dd></div><div><dt>Expected output</dt><dd><code>12</code></dd></div></dl>
+          </article>
+          <article class="challenge-card">
+            <div class="challenge-card-top"><span class="exercise-number">05</span><span class="level-pill">Beginner</span></div>
+            <h3>Even or Odd</h3>
+            <p class="challenge-problem">Check whether a whole number is divisible by two.</p>
+            <p class="challenge-objective"><strong>Learn:</strong> Use the remainder operator <code>%</code> in a condition.</p>
+            <dl class="challenge-examples"><div><dt>Example input</dt><dd><code>7</code></dd></div><div><dt>Expected output</dt><dd><code>odd</code></dd></div></dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="exercise-section" id="output-prediction" aria-labelledby="output-prediction-title">
+        <div class="exercise-section-heading">
+          <p class="eyebrow">5 QUESTIONS · BEGINNER AND INTERMEDIATE</p>
+          <h2 id="output-prediction-title">Predict the Output</h2>
+          <p>Read the code before choosing. Each answer includes a short explanation, and your latest score is saved in this browser.</p>
+        </div>
+        <article class="quiz-card" data-quiz="output" aria-labelledby="output-quiz-title">
+          <div class="quiz-card-heading">
+            <div>
+              <p class="eyebrow">READ, REASON, PREDICT</p>
+              <h3 id="output-quiz-title">What will Python print?</h3>
+            </div>
+            <span class="quiz-mark is-yellow" aria-hidden="true">02</span>
+          </div>
+          <div class="quiz-status-row">
+            <p data-quiz-progress aria-live="polite">Loading question…</p>
+            <p data-quiz-score aria-live="polite">Score: 0</p>
+          </div>
+          <div class="quiz-content" data-quiz-content></div>
+          <div class="quiz-controls">
+            <button class="quiz-button quiz-check" type="button" data-quiz-action="check" disabled>Check answer</button>
+            <button class="quiz-button quiz-next" type="button" data-quiz-action="next" hidden>Next question</button>
+          </div>
+          <p class="quiz-feedback" data-quiz-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p class="quiz-noscript">Enable JavaScript to take these interactive questions.</p></noscript>
+        </article>
       </section>
     </main>
     <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>

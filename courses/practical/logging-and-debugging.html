@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logging and Debugging — PyLearn</title>
+    <meta name="description" content="Logging records useful events while a program runs. Unlike scattered print statements, the logging module supports severity levels and configurable output." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="practical" data-lesson-id="logging-and-debugging">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Practical Python course">
+      <div class="course-heading"><p>COURSE 05 · INTERMEDIATE</p><h2>Practical Python</h2></div>
+      <nav class="lesson-nav" aria-label="Practical Python course content">
+        <a class="lesson" href="working-with-apis-and-http.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Working with APIs and HTTP</strong><small>Lesson 1 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="web-scraping.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Web Scraping</strong><small>Lesson 2 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="sqlite-and-database-fundamentals.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>SQLite and Database Fundamentals</strong><small>Lesson 3 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="automation-with-python.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Automation with Python</strong><small>Lesson 4 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="working-with-csv-and-excel.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Working with CSV and Excel</strong><small>Lesson 5 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="command-line-applications.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Command-Line Applications</strong><small>Lesson 6 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="gui-development-with-tkinter.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>GUI Development with Tkinter</strong><small>Lesson 7 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="working-with-dates-and-time.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Working with Dates and Time</strong><small>Lesson 8 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson active" aria-current="page" href="logging-and-debugging.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>Logging and Debugging</strong><small>Lesson 9 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="building-and-structuring-python-projects.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Building and Structuring Python Projects</strong><small>Lesson 10 of 10</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 09 OF 10</p><h1>Logging and Debugging</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">Logging records useful events while a program runs. Unlike scattered print statements, the logging module supports severity levels and configurable output.</p>
+        <section>
+          <h2>The core idea</h2>
+          <p>Logging records useful events while a program runs. Unlike scattered print statements, the logging module supports severity levels and configurable output.</p>
+          <p>The example below demonstrates the idea in a small, focused program. Read it from top to bottom and connect each line to the explanation.</p>
+        </section>
+        <section>
+          <h2>Worked example</h2>
+          <p>Study the example, then compare the explanation with the values and operations in the code.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">logging-and-debugging.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</div><pre><code>import logging
+
+logging.basicConfig(level=logging.INFO, format=&quot;%(levelname)s: %(message)s&quot;)
+logger = logging.getLogger(__name__)
+
+items = [&quot;book&quot;, &quot;pen&quot;]
+logger.info(&quot;Loaded %d items&quot;, len(items))
+try:
+    value = int(&quot;not a number&quot;)
+except ValueError:
+    logger.exception(&quot;Could not convert the input&quot;)</code></pre></div>
+</div>
+          <p>INFO records a normal event, while logger.exception() records an error with its traceback from inside an exception handler. Parameterized messages avoid formatting work when a level is disabled.</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Try it yourself</strong><p>Replace a few temporary print calls with debug, info, and warning messages at appropriate levels.</p></div>
+        </section>
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Do not log passwords, tokens, or private data. Use the correct severity and include context that helps diagnose the problem.</li>
+            <li>Validate external input, handle environment-dependent failures, and keep secrets and personal data out of source code.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Logging and Debugging in practice</strong><p>INFO records a normal event, while logger.exception() records an error with its traceback from inside an exception handler. Parameterized messages avoid formatting work when a level is disabled.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Replace a few temporary print calls with debug, info, and warning messages at appropriate levels.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Validate external input, handle environment-dependent failures, and keep secrets and personal data out of source code.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="previous" href="working-with-dates-and-time.html">← Previous: Working with Dates and Time</a><a class="next" href="building-and-structuring-python-projects.html">Next: Building and Structuring Python Projects →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

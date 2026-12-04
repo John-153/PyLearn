@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with APIs and HTTP — PyLearn</title>
+    <meta name="description" content="An API exposes data or actions through defined requests and responses. HTTP methods communicate the kind of request, while status codes and response formats describe what happened." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="practical" data-lesson-id="working-with-apis-and-http">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Practical Python course">
+      <div class="course-heading"><p>COURSE 05 · INTERMEDIATE</p><h2>Practical Python</h2></div>
+      <nav class="lesson-nav" aria-label="Practical Python course content">
+        <a class="lesson active" aria-current="page" href="working-with-apis-and-http.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Working with APIs and HTTP</strong><small>Lesson 1 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="web-scraping.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Web Scraping</strong><small>Lesson 2 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="sqlite-and-database-fundamentals.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>SQLite and Database Fundamentals</strong><small>Lesson 3 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="automation-with-python.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Automation with Python</strong><small>Lesson 4 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="working-with-csv-and-excel.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Working with CSV and Excel</strong><small>Lesson 5 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="command-line-applications.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Command-Line Applications</strong><small>Lesson 6 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="gui-development-with-tkinter.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>GUI Development with Tkinter</strong><small>Lesson 7 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="working-with-dates-and-time.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Working with Dates and Time</strong><small>Lesson 8 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="logging-and-debugging.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>Logging and Debugging</strong><small>Lesson 9 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="building-and-structuring-python-projects.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Building and Structuring Python Projects</strong><small>Lesson 10 of 10</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 01 OF 10</p><h1>Working with APIs and HTTP</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">An API exposes data or actions through defined requests and responses. HTTP methods communicate the kind of request, while status codes and response formats describe what happened.</p>
+        <section>
+          <h2>The core idea</h2>
+          <p>An API exposes data or actions through defined requests and responses. HTTP methods communicate the kind of request, while status codes and response formats describe what happened.</p>
+          <p>The example below demonstrates the idea in a small, focused program. Read it from top to bottom and connect each line to the explanation.</p>
+        </section>
+        <section>
+          <h2>Worked example</h2>
+          <p>Study the example, then compare the explanation with the values and operations in the code.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">working-with-apis-and-http.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</div><pre><code>import json
+from urllib.request import Request, urlopen
+
+request = Request(
+    &quot;https://api.github.com/repos/python/cpython&quot;,
+    headers={&quot;User-Agent&quot;: &quot;PyLearn-example&quot;},
+)
+with urlopen(request, timeout=10) as response:
+    repository = json.load(response)
+print(repository[&quot;full_name&quot;])</code></pre></div>
+</div>
+          <p>Request creates an HTTP request with a User-Agent header, urlopen sends it with a timeout, and json.load parses the response body. Network errors should be handled in a complete application.</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Try it yourself</strong><p>Call a public API, inspect its status and JSON fields, and display only the information your program needs.</p></div>
+        </section>
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Set a timeout and handle HTTPError, URLError, and invalid response data. Never assume a network request always succeeds.</li>
+            <li>Validate external input, handle environment-dependent failures, and keep secrets and personal data out of source code.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Working with APIs and HTTP in practice</strong><p>Request creates an HTTP request with a User-Agent header, urlopen sends it with a timeout, and json.load parses the response body. Network errors should be handled in a complete application.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Call a public API, inspect its status and JSON fields, and display only the information your program needs.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Validate external input, handle environment-dependent failures, and keep secrets and personal data out of source code.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="next" href="web-scraping.html">Next: Web Scraping →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

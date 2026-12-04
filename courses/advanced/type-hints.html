@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type Hints — PyLearn</title>
+    <meta name="description" content="Type hints document the kinds of values a function expects and returns. They help readers and static analysis tools catch mistakes, but Python does not automatically enforce them at runtime." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="advanced" data-lesson-id="type-hints">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Advanced Python course">
+      <div class="course-heading"><p>COURSE 04 · ADVANCED</p><h2>Advanced Python</h2></div>
+      <nav class="lesson-nav" aria-label="Advanced Python course content">
+        <a class="lesson" href="iterators-and-iterables.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Iterators and Iterables</strong><small>Lesson 1 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="generators-and-yield.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Generators and yield</strong><small>Lesson 2 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="decorators.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Decorators</strong><small>Lesson 3 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="closures.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Closures</strong><small>Lesson 4 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="context-managers.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Context Managers</strong><small>Lesson 5 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="regular-expressions.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Regular Expressions</strong><small>Lesson 6 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="working-with-json.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Working with JSON</strong><small>Lesson 7 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="virtual-environments-and-pip.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Virtual Environments and pip</strong><small>Lesson 8 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson active" aria-current="page" href="type-hints.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>Type Hints</strong><small>Lesson 9 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="testing-with-unittest.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Testing with unittest</strong><small>Lesson 10 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="asynchronous-programming.html"><span class="lesson-number">11</span><span class="lesson-copy"><strong>Asynchronous Programming</strong><small>Lesson 11 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="multithreading-and-multiprocessing.html"><span class="lesson-number">12</span><span class="lesson-copy"><strong>Multithreading and Multiprocessing</strong><small>Lesson 12 of 12</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 09 OF 12</p><h1>Type Hints</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">Type hints document the kinds of values a function expects and returns. They help readers and static analysis tools catch mistakes, but Python does not automatically enforce them at runtime.</p>
+        <section>
+          <h2>The core idea</h2>
+          <p>Type hints document the kinds of values a function expects and returns. They help readers and static analysis tools catch mistakes, but Python does not automatically enforce them at runtime.</p>
+          <p>The example below demonstrates the idea in a small, focused program. Read it from top to bottom and connect each line to the explanation.</p>
+        </section>
+        <section>
+          <h2>Worked example</h2>
+          <p>Study the example, then compare the explanation with the values and operations in the code.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">type-hints.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6</div><pre><code>def average(scores: list[float]) -&gt; float:
+    if not scores:
+        raise ValueError(&quot;scores cannot be empty&quot;)
+    return sum(scores) / len(scores)
+
+print(average([80.0, 90.0]))</code></pre></div>
+</div>
+          <p>The annotation describes a list of floats and a float result. The explicit empty-list check prevents division by zero; the type hint alone would not do that.</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Try it yourself</strong><p>Add type hints to a function that accepts a name and a list of scores and returns a formatted string.</p></div>
+        </section>
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Do not treat annotations as input validation. Check values that can come from users, files, or external services.</li>
+            <li>Use advanced features only when they clarify the design, and test both normal results and failure cases.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Type Hints in practice</strong><p>The annotation describes a list of floats and a float result. The explicit empty-list check prevents division by zero; the type hint alone would not do that.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Add type hints to a function that accepts a name and a list of scores and returns a formatted string.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Use advanced features only when they clarify the design, and test both normal results and failure cases.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="previous" href="virtual-environments-and-pip.html">← Previous: Virtual Environments and pip</a><a class="next" href="testing-with-unittest.html">Next: Testing with unittest →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Environments and pip — PyLearn</title>
+    <meta name="description" content="A virtual environment keeps a project’s installed packages separate from other projects. pip installs packages into the active environment so projects can use different dependency versions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="advanced" data-lesson-id="virtual-environments-and-pip">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Advanced Python course">
+      <div class="course-heading"><p>COURSE 04 · ADVANCED</p><h2>Advanced Python</h2></div>
+      <nav class="lesson-nav" aria-label="Advanced Python course content">
+        <a class="lesson" href="iterators-and-iterables.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Iterators and Iterables</strong><small>Lesson 1 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="generators-and-yield.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Generators and yield</strong><small>Lesson 2 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="decorators.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Decorators</strong><small>Lesson 3 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="closures.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Closures</strong><small>Lesson 4 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="context-managers.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Context Managers</strong><small>Lesson 5 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="regular-expressions.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Regular Expressions</strong><small>Lesson 6 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="working-with-json.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Working with JSON</strong><small>Lesson 7 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson active" aria-current="page" href="virtual-environments-and-pip.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Virtual Environments and pip</strong><small>Lesson 8 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="type-hints.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>Type Hints</strong><small>Lesson 9 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="testing-with-unittest.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Testing with unittest</strong><small>Lesson 10 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="asynchronous-programming.html"><span class="lesson-number">11</span><span class="lesson-copy"><strong>Asynchronous Programming</strong><small>Lesson 11 of 12</small></span><span class="lesson-dot"></span></a><a class="lesson" href="multithreading-and-multiprocessing.html"><span class="lesson-number">12</span><span class="lesson-copy"><strong>Multithreading and Multiprocessing</strong><small>Lesson 12 of 12</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 08 OF 12</p><h1>Virtual Environments and pip</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">A virtual environment keeps a project’s installed packages separate from other projects. pip installs packages into the active environment so projects can use different dependency versions.</p>
+        <section>
+          <h2>The core idea</h2>
+          <p>A virtual environment keeps a project’s installed packages separate from other projects. pip installs packages into the active environment so projects can use different dependency versions.</p>
+          <p>The example below demonstrates the idea in a small, focused program. Read it from top to bottom and connect each line to the explanation.</p>
+        </section>
+        <section>
+          <h2>Worked example</h2>
+          <p>Study the example, then compare the explanation with the values and operations in the code.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">terminal <span class="code-language">Bash</span></span><button class="copy-button" type="button" aria-label="Copy shell command"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4</div><pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install requests
+python -m pip freeze</code></pre></div>
+</div>
+          <p>The first command creates an environment, the second activates it in a Unix-like shell, and the final commands install and list packages. On Windows, activation uses .venv\Scripts\activate.</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Try it yourself</strong><p>Create a fresh environment for a small practice project and record its dependencies in a requirements file.</p></div>
+        </section>
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Activate the intended environment before installing packages. Do not commit the environment directory itself to version control.</li>
+            <li>Use advanced features only when they clarify the design, and test both normal results and failure cases.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Virtual Environments and pip in practice</strong><p>The first command creates an environment, the second activates it in a Unix-like shell, and the final commands install and list packages. On Windows, activation uses .venv\Scripts\activate.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Create a fresh environment for a small practice project and record its dependencies in a requirements file.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Use advanced features only when they clarify the design, and test both normal results and failure cases.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="previous" href="working-with-json.html">← Previous: Working with JSON</a><a class="next" href="type-hints.html">Next: Type Hints →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

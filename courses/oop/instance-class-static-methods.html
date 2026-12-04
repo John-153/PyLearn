@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instance, Class and Static Methods — PyLearn</title>
+    <meta name="description" content="Instance methods work with one object, class methods receive the class, and static methods are utility functions placed on a class for organization. Choose the method type that matches the data it needs." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="oop" data-lesson-id="instance-class-static-methods">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Object-Oriented Programming course">
+      <div class="course-heading"><p>COURSE 03 · INTERMEDIATE</p><h2>Object-Oriented Programming</h2></div>
+      <nav class="lesson-nav" aria-label="Object-Oriented Programming course content">
+        <a class="lesson" href="introduction-to-oop.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction to Object-Oriented Programming</strong><small>Lesson 1 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="classes-and-objects.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Classes and Objects</strong><small>Lesson 2 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="constructors-and-init.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Constructors and __init__()</strong><small>Lesson 3 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="instance-and-class-attributes.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Instance and Class Attributes</strong><small>Lesson 4 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson active" aria-current="page" href="instance-class-static-methods.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Instance, Class and Static Methods</strong><small>Lesson 5 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="inheritance.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Inheritance</strong><small>Lesson 6 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="encapsulation.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Encapsulation</strong><small>Lesson 7 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="polymorphism.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Polymorphism</strong><small>Lesson 8 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="abstraction.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>Abstraction</strong><small>Lesson 9 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="special-methods.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Special Methods (Dunder Methods)</strong><small>Lesson 10 of 10</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 05 OF 10</p><h1>Instance, Class and Static Methods</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">Instance methods work with one object, class methods receive the class, and static methods are utility functions placed on a class for organization. Choose the method type that matches the data it needs.</p>
+        <section>
+          <h2>The core idea</h2>
+          <p>Instance methods work with one object, class methods receive the class, and static methods are utility functions placed on a class for organization. Choose the method type that matches the data it needs.</p>
+          <p>The example below demonstrates the idea in a small, focused program. Read it from top to bottom and connect each line to the explanation.</p>
+        </section>
+        <section>
+          <h2>Worked example</h2>
+          <p>Study the example, then compare the explanation with the values and operations in the code.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">instance-class-static-methods.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</div><pre><code>class Temperature:
+    unit = &quot;C&quot;
+
+    def describe(self):
+        return f&quot;{self.value}°{self.unit}&quot;
+
+    @classmethod
+    def from_fahrenheit(cls, value):
+        return cls((value - 32) * 5 / 9)
+
+    @staticmethod
+    def is_freezing_celsius(value):
+        return value &lt;= 0
+
+    def __init__(self, value):
+        self.value = value
+
+print(Temperature.is_freezing_celsius(-2))</code></pre></div>
+</div>
+          <p>The static method uses only its argument, so it needs neither self nor cls. A class method receives the class as cls and is commonly used for alternate constructors. In this example, the alternate constructor converts Fahrenheit to Celsius.</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Try it yourself</strong><p>Add a class method that creates a Temperature from Kelvin, and test the static freezing check.</p></div>
+        </section>
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Do not forget the @classmethod or @staticmethod decorator; without it, Python binds the function differently.</li>
+            <li>Give each class a clear responsibility; use inheritance only when the relationship is genuinely an “is a” relationship.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Instance, Class and Static Methods in practice</strong><p>The static method uses only its argument, so it needs neither self nor cls. A class method receives the class as cls and is commonly used for alternate constructors. In this example, the alternate constructor converts Fahrenheit to Celsius.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Add a class method that creates a Temperature from Kelvin, and test the static freezing check.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Give each class a clear responsibility; use inheritance only when the relationship is genuinely an “is a” relationship.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="previous" href="instance-and-class-attributes.html">← Previous: Instance and Class Attributes</a><a class="next" href="inheritance.html">Next: Inheritance →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

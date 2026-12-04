@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abstraction — PyLearn</title>
+    <meta name="description" content="Abstraction defines the essential operations a family of objects must provide while hiding implementation details. Python’s abc module can make the required interface explicit." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="oop" data-lesson-id="abstraction">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Object-Oriented Programming course">
+      <div class="course-heading"><p>COURSE 03 · INTERMEDIATE</p><h2>Object-Oriented Programming</h2></div>
+      <nav class="lesson-nav" aria-label="Object-Oriented Programming course content">
+        <a class="lesson" href="introduction-to-oop.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction to Object-Oriented Programming</strong><small>Lesson 1 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="classes-and-objects.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Classes and Objects</strong><small>Lesson 2 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="constructors-and-init.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Constructors and __init__()</strong><small>Lesson 3 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="instance-and-class-attributes.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Instance and Class Attributes</strong><small>Lesson 4 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="instance-class-static-methods.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Instance, Class and Static Methods</strong><small>Lesson 5 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="inheritance.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Inheritance</strong><small>Lesson 6 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="encapsulation.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Encapsulation</strong><small>Lesson 7 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="polymorphism.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Polymorphism</strong><small>Lesson 8 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson active" aria-current="page" href="abstraction.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>Abstraction</strong><small>Lesson 9 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="special-methods.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Special Methods (Dunder Methods)</strong><small>Lesson 10 of 10</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 09 OF 10</p><h1>Abstraction</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">Abstraction defines the essential operations a family of objects must provide while hiding implementation details. Python’s abc module can make the required interface explicit.</p>
+        <section>
+          <h2>The core idea</h2>
+          <p>Abstraction defines the essential operations a family of objects must provide while hiding implementation details. Python’s abc module can make the required interface explicit.</p>
+          <p>The example below demonstrates the idea in a small, focused program. Read it from top to bottom and connect each line to the explanation.</p>
+        </section>
+        <section>
+          <h2>Worked example</h2>
+          <p>Study the example, then compare the explanation with the values and operations in the code.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">abstraction.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</div><pre><code>from abc import ABC, abstractmethod
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, message):
+        pass
+
+class ConsoleNotifier(Notifier):
+    def send(self, message):
+        print(message)
+
+notifier = ConsoleNotifier()
+notifier.send(&quot;Lesson ready&quot;)</code></pre></div>
+</div>
+          <p>Notifier defines a required send() method. ConsoleNotifier implements it, so it can be instantiated; a subclass that omits send() remains abstract.</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Try it yourself</strong><p>Create an EmailNotifier with the same send(message) interface but a different implementation.</p></div>
+        </section>
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>An abstract base class cannot be instantiated until its abstract methods are implemented by a concrete subclass.</li>
+            <li>Give each class a clear responsibility; use inheritance only when the relationship is genuinely an “is a” relationship.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Abstraction in practice</strong><p>Notifier defines a required send() method. ConsoleNotifier implements it, so it can be instantiated; a subclass that omits send() remains abstract.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Create an EmailNotifier with the same send(message) interface but a different implementation.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Give each class a clear responsibility; use inheritance only when the relationship is genuinely an “is a” relationship.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="previous" href="polymorphism.html">← Previous: Polymorphism</a><a class="next" href="special-methods.html">Next: Special Methods (Dunder Methods) →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

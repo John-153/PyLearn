@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Organizer — PyLearn</title>
+    <meta name="description" content="A file organizer groups files by a property such as extension. Start with a dry run that prints the planned moves, then add file operations only after checking the destination and testing on sample files." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/lessons.css" />
+  </head>
+  <body data-course-id="projects" data-lesson-id="file-organizer">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../../pages/tutorials.html" aria-current="page">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/projects.html">Projects</a>
+        <a href="../../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Python Projects course">
+      <div class="course-heading"><p>COURSE 06 · BEGINNER TO ADVANCED</p><h2>Python Projects</h2></div>
+      <nav class="lesson-nav" aria-label="Python Projects course content">
+        <a class="lesson" href="basic-calculator.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Basic Calculator</strong><small>Project 1 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="number-guessing-game.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Number Guessing Game</strong><small>Project 2 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="quiz-application.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Quiz Application</strong><small>Project 3 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="contact-book.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Contact Book</strong><small>Project 4 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="expense-tracker.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Expense Tracker</strong><small>Project 5 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson active" aria-current="page" href="file-organizer.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>File Organizer</strong><small>Project 6 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="password-generator.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Password Generator</strong><small>Project 7 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="weather-application.html"><span class="lesson-number">8</span><span class="lesson-copy"><strong>Weather Application Using an API</strong><small>Project 8 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="sqlite-inventory-management.html"><span class="lesson-number">9</span><span class="lesson-copy"><strong>SQLite Inventory Management System</strong><small>Project 9 of 10</small></span><span class="lesson-dot"></span></a><a class="lesson" href="tkinter-desktop-application.html"><span class="lesson-number">10</span><span class="lesson-copy"><strong>Desktop Application with Tkinter</strong><small>Project 10 of 10</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">PROJECT 06 OF 10</p><h1>File Organizer</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">A file organizer groups files by a property such as extension. Start with a dry run that prints the planned moves, then add file operations only after checking the destination and testing on sample files.</p>
+        <section>
+          <h2>Project goal</h2>
+          <p>A file organizer groups files by a property such as extension. Start with a dry run that prints the planned moves, then add file operations only after checking the destination and testing on sample files.</p>
+          <p>Start with a small version you can test. Add one feature at a time so each decision stays understandable.</p>
+        </section>
+        <section>
+          <h2>A first working version</h2>
+          <p>This starter example shows one useful part of the project. Extend it in small steps rather than trying to build every feature at once.</p>
+          <div class="code-card">
+  <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">file-organizer.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+  <div class="editor"><div class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</div><pre><code>from pathlib import Path
+
+folder = Path(&quot;sample_downloads&quot;)
+for path in folder.iterdir():
+    if path.is_file():
+        extension = path.suffix.lower().lstrip(&quot;.&quot;) or &quot;no_extension&quot;
+        destination = folder / extension / path.name
+        print(f&quot;Would move {path} to {destination}&quot;)</code></pre></div>
+</div>
+          <p>Path.iterdir() visits items in the chosen folder. The code only prints destinations, so it is safe to inspect the plan before adding mkdir() and shutil.move().</p>
+        </section>
+        <section class="tip">
+          <span class="tip-icon" aria-hidden="true">?</span>
+          <div><strong>Build the next feature</strong><p>Implement a confirmed move step, avoid moving a file into its own destination, and handle name collisions.</p></div>
+        </section>
+        <section>
+          <h2>Project checks</h2>
+          <ul>
+            <li>Use a test folder and a dry-run mode before moving real files. Never overwrite an existing destination silently.</li>
+            <li>Build a small working version first, test it with realistic edge cases, and keep user input separate from core calculations.</li>
+            <li>Test the example with a different value so you understand which parts of the result depend on the input.</li>
+          </ul>
+        </section>
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>File Organizer in practice</strong><p>Path.iterdir() visits items in the chosen folder. The code only prints destinations, so it is safe to inspect the plan before adding mkdir() and shutil.move().</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Build understanding through small tests.</strong><p>Implement a confirmed move step, avoid moving a file into its own destination, and handle name collisions.</p></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Keep the code clear and intentional.</strong><p>Build a small working version first, test it with realistic edge cases, and keep user input separate from core calculations.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Course navigation">
+        <a class="previous" href="expense-tracker.html">← Previous: Expense Tracker</a><a class="next" href="password-generator.html">Next: Password Generator →</a>
+      </nav>
+    </main>
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>

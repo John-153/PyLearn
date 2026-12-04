@@ -4,8 +4,20 @@ const navLinks = document.querySelectorAll(".topnav a");
 navLinks.forEach((link) => {
   if (link.getAttribute("href")?.split("/").pop() === currentPage) {
     link.classList.add("active");
+    link.setAttribute("aria-current", "page");
   }
 });
+
+const mainContent = document.querySelector("main");
+if (mainContent) {
+  if (!mainContent.id) mainContent.id = "main-content";
+  mainContent.tabIndex = -1;
+  const skipLink = document.createElement("a");
+  skipLink.className = "skip-link";
+  skipLink.href = `#${mainContent.id}`;
+  skipLink.textContent = "Skip to main content";
+  document.body.prepend(skipLink);
+}
 
 const themeToggle = document.querySelector(".theme-toggle");
 const root = document.documentElement;

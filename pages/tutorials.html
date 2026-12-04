@@ -24,8 +24,8 @@
         <span>PyLearn</span>
       </a>
       <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
-        <a href="../index.html">Home</a>
-        <a class="active" href="tutorials.html" aria-current="page">Learn</a>
+        <a class="active" href="tutorials.html" aria-current="page">Tutorials</a>
+        <a href="exercises.html">Exercises</a>
         <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
       </nav>
@@ -59,7 +59,100 @@
         <p>Learn Python step by step, from the fundamentals to more advanced programming concepts.</p>
       </section>
 
-      <section class="tutorials-course" aria-labelledby="course-title">
+      <section class="course-catalog" aria-labelledby="course-catalog-title">
+        <div class="course-catalog-heading">
+          <p class="eyebrow">PYTHON LEARNING PATHS</p>
+          <h2 id="course-catalog-title">Explore our courses</h2>
+          <p>Build your skills step by step, from Python fundamentals to practical projects.</p>
+        </div>
+        <div class="course-catalog-grid">
+          <a class="course-overview-card" href="#fundamentals-course">
+            <div class="course-overview-top">
+              <span class="course-overview-number">COURSE 01</span>
+              <span class="course-status">Available now</span>
+            </div>
+            <h3>Python Fundamentals</h3>
+            <p>Build a strong foundation with core Python concepts and practical examples.</p>
+            <dl class="course-overview-meta">
+              <div><dt>Difficulty</dt><dd>Beginner</dd></div>
+              <div><dt>Content</dt><dd>7 lessons</dd></div>
+            </dl>
+            <span class="course-overview-action">View lessons <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="course-overview-card" id="course-intermediate" href="../courses/intermediate/strings-and-string-methods.html">
+            <div class="course-overview-top">
+              <span class="course-overview-number">COURSE 02</span>
+              <span class="course-status">Available now</span>
+            </div>
+            <h3>Intermediate Python</h3>
+            <p>Work confidently with strings, collections, comprehensions, modules, files, and exceptions.</p>
+            <dl class="course-overview-meta">
+              <div><dt>Difficulty</dt><dd>Intermediate</dd></div>
+              <div><dt>Content</dt><dd>10 lessons</dd></div>
+            </dl>
+            <span class="course-overview-action">Start course <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="course-overview-card" id="course-oop" href="../courses/oop/introduction-to-oop.html">
+            <div class="course-overview-top">
+              <span class="course-overview-number">COURSE 03</span>
+              <span class="course-status">Available now</span>
+            </div>
+            <h3>Object-Oriented Programming</h3>
+            <p>Learn to model programs with classes, objects, inheritance, and other OOP concepts.</p>
+            <dl class="course-overview-meta">
+              <div><dt>Difficulty</dt><dd>Intermediate</dd></div>
+              <div><dt>Content</dt><dd>10 lessons</dd></div>
+            </dl>
+            <span class="course-overview-action">Start course <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="course-overview-card" id="course-advanced" href="../courses/advanced/iterators-and-iterables.html">
+            <div class="course-overview-top">
+              <span class="course-overview-number">COURSE 04</span>
+              <span class="course-status">Available now</span>
+            </div>
+            <h3>Advanced Python</h3>
+            <p>Explore generators, decorators, context managers, typing, testing, and concurrency.</p>
+            <dl class="course-overview-meta">
+              <div><dt>Difficulty</dt><dd>Advanced</dd></div>
+              <div><dt>Content</dt><dd>12 lessons</dd></div>
+            </dl>
+            <span class="course-overview-action">Start course <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="course-overview-card" id="course-practical" href="../courses/practical/working-with-apis-and-http.html">
+            <div class="course-overview-top">
+              <span class="course-overview-number">COURSE 05</span>
+              <span class="course-status">Available now</span>
+            </div>
+            <h3>Practical Python</h3>
+            <p>Apply Python to APIs, automation, data files, command-line tools, and complete projects.</p>
+            <dl class="course-overview-meta">
+              <div><dt>Difficulty</dt><dd>Intermediate</dd></div>
+              <div><dt>Content</dt><dd>10 lessons</dd></div>
+            </dl>
+            <span class="course-overview-action">Start course <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="course-overview-card" id="course-projects" href="../courses/projects/basic-calculator.html">
+            <div class="course-overview-top">
+              <span class="course-overview-number">COURSE 06</span>
+              <span class="course-status">Available now</span>
+            </div>
+            <h3>Python Projects</h3>
+            <p>Follow guided project lessons from a basic calculator to desktop and database applications.</p>
+            <dl class="course-overview-meta">
+              <div><dt>Difficulty</dt><dd>Beginner to advanced</dd></div>
+              <div><dt>Content</dt><dd>10 project guides</dd></div>
+            </dl>
+            <span class="course-overview-action">Start project guides <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tutorials-course" id="fundamentals-course" aria-labelledby="course-title">
         <div class="tutorials-toolbar">
           <div class="tutorials-course-heading">
             <p class="eyebrow">THE BEGINNING</p>
@@ -67,7 +160,7 @@
             <p>Seven bite-sized lessons to build your foundation.</p>
           </div>
           <div class="tutorial-search" role="search">
-            <label class="visually-hidden" for="tutorial-search">Search lessons by title</label>
+            <label class="visually-hidden" for="tutorial-search">Search lessons by title, topic, or description</label>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="10.8" cy="10.8" r="6.3"></circle>
               <path d="m15.4 15.4 4.1 4.1"></path>
@@ -75,7 +168,7 @@
             <input
               id="tutorial-search"
               type="search"
-              placeholder="Search lessons..."
+              placeholder="Search lessons or topics..."
               autocomplete="off"
               aria-describedby="tutorial-search-status"
             />
@@ -85,7 +178,7 @@
 
         <p class="tutorial-search-status" id="tutorial-search-status" aria-live="polite"></p>
         <div class="tutorial-grid" id="tutorial-grid">
-          <a class="tutorial-card" href="../lessons/introduction.html">
+          <a class="tutorial-card" data-keywords="getting started beginner setup interpreter first program hello world print" href="../lessons/introduction.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">01</span>
               <span class="tutorial-icon icon-blue" aria-hidden="true">&gt;_</span>
@@ -94,7 +187,7 @@
             <p>Meet Python and write your very first program.</p>
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="tutorial-card" href="../lessons/variables.html">
+          <a class="tutorial-card" data-keywords="assignment names values strings integers floats scope" href="../lessons/variables.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">02</span>
               <span class="tutorial-icon icon-yellow" aria-hidden="true">x=</span>
@@ -103,7 +196,7 @@
             <p>Learn to store, name, and reuse values in your programs.</p>
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="tutorial-card" href="../lessons/data-types.html">
+          <a class="tutorial-card" data-keywords="str int float bool list tuple dictionary dict set values" href="../lessons/data-types.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">03</span>
               <span class="tutorial-icon icon-mix" aria-hidden="true">Aa</span>
@@ -112,7 +205,7 @@
             <p>Get to know the different kinds of values Python can work with.</p>
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="tutorial-card" href="../lessons/operators.html">
+          <a class="tutorial-card" data-keywords="arithmetic comparison logical floor division modulo calculations" href="../lessons/operators.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">04</span>
               <span class="tutorial-icon icon-blue" aria-hidden="true">±</span>
@@ -121,7 +214,7 @@
             <p>Calculate, compare values, and combine logical conditions.</p>
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="tutorial-card" href="../lessons/conditionals.html">
+          <a class="tutorial-card" data-keywords="if elif else branching decisions boolean logic" href="../lessons/conditionals.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">05</span>
               <span class="tutorial-icon icon-yellow" aria-hidden="true">if</span>
@@ -130,7 +223,7 @@
             <p>Make decisions in your code with if, elif, and else.</p>
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="tutorial-card" href="../lessons/loops.html">
+          <a class="tutorial-card" data-keywords="for while range iteration break continue repetition" href="../lessons/loops.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">06</span>
               <span class="tutorial-icon icon-mix" aria-hidden="true">↻</span>
@@ -139,7 +232,7 @@
             <p>Repeat actions efficiently with for and while loops.</p>
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="tutorial-card" href="../lessons/functions.html">
+          <a class="tutorial-card" data-keywords="def parameters arguments return reusable scope" href="../lessons/functions.html">
             <div class="tutorial-card-top">
               <span class="tutorial-number">07</span>
               <span class="tutorial-icon icon-blue" aria-hidden="true">f()</span>
@@ -149,7 +242,7 @@
             <span class="tutorial-card-link">Start lesson <span aria-hidden="true">↗</span></span>
           </a>
         </div>
-        <p class="tutorial-empty" id="tutorial-empty" hidden>No lessons match that search. Try another title.</p>
+        <p class="tutorial-empty" id="tutorial-empty" hidden>No lessons match that search. Try a topic such as “loop”, “integer”, or “return”.</p>
       </section>
     </main>
 
