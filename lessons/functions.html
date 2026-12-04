@@ -1,7 +1,168 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Functions — PyLearn</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/lessons.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a><nav class="topnav"><a class="active" href="../pages/tutorials.html">Tutorials</a><a href="../pages/exercises.html">Exercises</a><a href="../pages/about.html">About</a></nav><div class="top-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div></header>
-<main class="directory-page lesson-page"><p class="eyebrow">LESSON 7</p><h1>Functions</h1><p class="lede">Functions organize reusable code into named blocks.</p><div class="code-card"><pre><code>def greet(name):
-    return "Hello, " + name
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functions — PyLearn</title>
+    <meta name="description" content="Define and use Python functions with parameters and return values." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lessons.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../pages/tutorials.html">Tutorials</a>
+        <a href="../pages/exercises.html">Exercises</a><a href="../pages/projects.html">Projects</a><a href="../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions"><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+    </header>
 
-print(greet("Python"))</code></pre></div><h2>Key Concept</h2><p>A function can accept parameters and return a value to its caller.</p><a class="next" href="../pages/exercises.html">Practice Exercises</a></main>
-<script src="../js/navigation.js"></script></body></html>
+    <aside class="sidebar" aria-label="Python Fundamentals course">
+      <div class="course-heading"><p>PYTHON COURSE</p><h2>Python Fundamentals</h2></div>
+      <nav class="lesson-nav" aria-label="Course lessons">
+        <a class="lesson" href="introduction.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction</strong><small>First steps</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="variables.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Variables</strong><small>Store values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="data-types.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Data Types</strong><small>Values in Python</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="operators.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Operators</strong><small>Work with values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="conditionals.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Conditionals</strong><small>Make decisions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="loops.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Loops</strong><small>Repeat actions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson active" href="functions.html" aria-current="page"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Functions</strong><small>Reusable code</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 07 OF 07</p><h1>Functions</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">A function is a named group of instructions that performs a task. Functions help break a program into understandable pieces and let you reuse work without repeating the same code.</p>
+
+        <section>
+          <h2>Define and call a function</h2>
+          <p>Use the <code>def</code> keyword to define a function. Give it a name, add parentheses, and finish the definition line with a colon. The indented statements form the function body. Defining a function tells Python what it should do; calling it runs those instructions.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4</div><pre><code>def show_welcome():
+    print("Welcome to Python!")
+
+show_welcome()</code></pre></div>
+          </div>
+          <p>The function is defined first and called on the final line. Parentheses are needed to call it. Each time <code>show_welcome()</code> runs, Python prints the message in its body.</p>
+        </section>
+
+        <section>
+          <h2>Use parameters and arguments</h2>
+          <p>A <strong>parameter</strong> is a name in a function definition that receives a value. An <strong>argument</strong> is the value supplied when the function is called. Parameters let one function work with different information.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>def greet(name):
+    print("Hello,", name)
+
+greet("Ava")
+greet("Noah")</code></pre></div>
+          </div>
+          <p><code>name</code> is the parameter. <code>"Ava"</code> and <code>"Noah"</code> are arguments passed in two separate calls, so the same function greets two people.</p>
+        </section>
+
+        <section>
+          <h2>Return a result</h2>
+          <p>A function can send a value back to the code that called it. Use <code>return</code> to provide that result. Returning a value is different from printing it: a returned value can be stored, combined with other values, or displayed later.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>def rectangle_area(width, height):
+    return width * height
+
+area = rectangle_area(5, 3)
+print("Area:", area)</code></pre></div>
+          </div>
+          <p>The function calculates the product and returns it. The call gives back <code>15</code>, which is stored in <code>area</code> and printed by the caller.</p>
+        </section>
+
+        <section>
+          <h2>Set default parameters</h2>
+          <p>A parameter can have a default value, which is used when the caller leaves that argument out. Put parameters with defaults after parameters that are required, so calls remain clear.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>def greet(name, greeting="Hello"):
+    return greeting + ", " + name
+
+print(greet("Ava"))
+print(greet("Noah", "Good morning"))</code></pre></div>
+          </div>
+          <p>The first call uses the default greeting. The second supplies another argument, replacing the default for that call.</p>
+        </section>
+
+        <section>
+          <h2>Pass keyword arguments</h2>
+          <p>You can name an argument when calling a function. Keyword arguments make calls easier to read, especially when a function has several parameters. They can be written in a different order from the definition because the parameter names identify where each value belongs.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4</div><pre><code>def describe_trip(destination, days):
+    print("Visit", destination, "for", days, "days")
+
+describe_trip(days=5, destination="Kyoto")</code></pre></div>
+          </div>
+          <p>The call names both arguments, so it remains clear that Kyoto is the destination and five is the number of days.</p>
+        </section>
+
+        <section>
+          <h2>Understand variable scope</h2>
+          <p>Scope describes where a variable name can be used. A name created inside a function is local to that function. It is available while the function runs, but it is not automatically available outside it. Returning a value is the usual way to pass a result out.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>def make_message():
+    message = "Lesson complete"
+    return message
+
+result = make_message()
+print(result)</code></pre></div>
+          </div>
+          <p><code>message</code> exists inside <code>make_message()</code>. The function returns its value, and the caller stores that returned value in its own variable, <code>result</code>.</p>
+        </section>
+
+        <section>
+          <h2>A practical example</h2>
+          <p>Combine parameters, a default, a calculation, and a return value to calculate an order total. Naming the arguments in the call makes the example's inputs explicit.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">functions.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>def calculate_total(price, quantity=1, tax_rate=0.0):
+    subtotal = price * quantity
+    return subtotal * (1 + tax_rate)
+
+total = calculate_total(price=12.5, quantity=2, tax_rate=0.08)
+print("Order total:", total)</code></pre></div>
+          </div>
+          <p>The function multiplies the price by the quantity, then applies the tax rate. The default quantity and tax rate can be used when they are not supplied. With the provided keyword arguments, the total is <code>27.0</code>.</p>
+        </section>
+
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><strong>Defining but never calling a function:</strong> use its name followed by parentheses to run it.</li>
+            <li><strong>Forgetting indentation or the colon:</strong> the function body must be indented beneath a definition ending with <code>:</code>.</li>
+            <li><strong>Printing when a result should be returned:</strong> use <code>return</code> when the caller needs to use the result.</li>
+            <li><strong>Passing the wrong number or names of arguments:</strong> make sure each required parameter receives a value.</li>
+            <li><strong>Placing a required parameter after a default parameter:</strong> define required parameters first and optional parameters afterward.</li>
+            <li><strong>Trying to use a local variable outside its function:</strong> return its value if code outside the function needs it.</li>
+          </ul>
+        </section>
+
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check">✓</span><div><strong>Functions package reusable instructions.</strong><p>Define them with <code>def</code> and run them by calling their names.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Parameters make functions flexible.</strong><p>Arguments provide values; defaults and keyword arguments make calls adaptable and readable.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Return values and scope control data flow.</strong><p>Use <code>return</code> to send a result to the caller; names created inside a function are local to it.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Lesson navigation">
+        <a class="previous" href="loops.html">← Previous: Loops</a>
+      </nav>
+    </main>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

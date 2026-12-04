@@ -1,7 +1,169 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operators — PyLearn</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/lessons.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a><nav class="topnav"><a class="active" href="../pages/tutorials.html">Tutorials</a><a href="../pages/exercises.html">Exercises</a><a href="../pages/about.html">About</a></nav><div class="top-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div></header>
-<main class="directory-page lesson-page"><p class="eyebrow">LESSON 4</p><h1>Operators</h1><p class="lede">Operators perform calculations and compare values.</p><h2>Arithmetic</h2><div class="code-card"><pre><code>print(10 + 5)
-print(10 - 5)
-print(10 * 5)
-print(10 / 5)</code></pre></div><h2>Comparison</h2><p>Operators such as <code>==</code>, <code>&gt;</code>, and <code>&lt;=</code> produce boolean values.</p><a class="next" href="conditionals.html">Next: Conditionals</a></main>
-<script src="../js/navigation.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operators — PyLearn</title>
+    <meta name="description" content="Use Python operators to calculate, compare, and combine values." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lessons.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../pages/tutorials.html">Tutorials</a>
+        <a href="../pages/exercises.html">Exercises</a><a href="../pages/projects.html">Projects</a><a href="../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions"><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+    </header>
+
+    <aside class="sidebar" aria-label="Python Fundamentals course">
+      <div class="course-heading"><p>PYTHON COURSE</p><h2>Python Fundamentals</h2></div>
+      <nav class="lesson-nav" aria-label="Course lessons">
+        <a class="lesson" href="introduction.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction</strong><small>First steps</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="variables.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Variables</strong><small>Store values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="data-types.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Data Types</strong><small>Values in Python</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson active" href="operators.html" aria-current="page"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Operators</strong><small>Work with values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="conditionals.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Conditionals</strong><small>Make decisions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="loops.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Loops</strong><small>Repeat actions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="functions.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Functions</strong><small>Reusable code</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 04 OF 07</p><h1>Operators</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">Operators tell Python how to work with values. They can do arithmetic, update a variable, compare two values, test membership, or combine true-or-false conditions.</p>
+
+        <section>
+          <h2>Arithmetic operators</h2>
+          <p>Arithmetic operators perform calculations. The familiar symbols <code>+</code>, <code>-</code>, and <code>*</code> add, subtract, and multiply. Python also has <code>/</code> for division, <code>//</code> for floor division, <code>%</code> for the remainder, and <code>**</code> for powers.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7</div><pre><code>print(7 + 2)
+print(7 - 2)
+print(7 * 2)
+print(7 / 2)
+print(7 // 2)
+print(7 % 2)
+print(2 ** 3)</code></pre></div>
+          </div>
+          <p>These expressions produce <code>9</code>, <code>5</code>, <code>14</code>, <code>3.5</code>, <code>3</code>, <code>1</code>, and <code>8</code>. Division with <code>/</code> returns a floating-point result, while <code>//</code> discards the fractional part by rounding down.</p>
+        </section>
+
+        <section>
+          <h2>Assignment operators</h2>
+          <p>Assignment operators store a value in a variable. The basic <code>=</code> assigns a value. Augmented operators such as <code>+=</code> combine an operation with reassignment, which is useful when a running total changes.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>points = 10
+points += 4
+points -= 2
+points *= 3
+points /= 2
+print(points)</code></pre></div>
+          </div>
+          <p>The updates are equivalent to writing <code>points = points + 4</code>, then subtracting two, multiplying by three, and dividing by two. The final value is <code>18.0</code>.</p>
+        </section>
+
+        <section>
+          <h2>Comparison operators</h2>
+          <p>Comparisons ask a question and produce a Boolean: <code>True</code> or <code>False</code>. Use <code>==</code> for equal, <code>!=</code> for not equal, and <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, or <code>&gt;=</code> to compare order.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4</div><pre><code>temperature = 22
+print(temperature == 22)
+print(temperature != 0)
+print(18 &lt;= temperature)</code></pre></div>
+          </div>
+          <p>The first expression is true because the temperature equals 22. The third is true because 18 is less than or equal to 22. Comparisons are often used to decide which instructions should run in a conditional.</p>
+        </section>
+
+        <section>
+          <h2>Logical operators</h2>
+          <p>Logical operators combine or reverse Boolean conditions. <code>and</code> is true only when both sides are true; <code>or</code> is true when at least one side is true; <code>not</code> reverses a Boolean result.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4</div><pre><code>age = 16
+has_ticket = True
+can_enter = age &gt;= 13 and has_ticket
+print(can_enter, not has_ticket)</code></pre></div>
+          </div>
+          <p><code>can_enter</code> is true only if the age test and the ticket check are both true. Parentheses can make a longer condition easier to read, especially when it mixes <code>and</code> with <code>or</code>.</p>
+        </section>
+
+        <section>
+          <h2>Identity and membership</h2>
+          <p>The identity operator <code>is</code> checks whether two names refer to the same object, not just whether their values look alike. Its common beginner use is checking whether a value is <code>None</code>, Python's marker for “no value.” Use <code>==</code> when you want to compare values.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>answer = None
+print(answer is None)
+
+languages = ["Python", "Ruby"]
+print("Python" in languages, "Java" not in languages)</code></pre></div>
+          </div>
+          <p>Membership operators <code>in</code> and <code>not in</code> check whether a value occurs in a collection. In a dictionary, membership checks its keys. Use <code>is</code> for identity checks and <code>in</code> for membership; they answer different questions.</p>
+        </section>
+
+        <section>
+          <h2>Operator precedence</h2>
+          <p>When an expression contains several operators, Python follows precedence rules. Parentheses are evaluated first, then powers, then multiplication and division, then addition and subtraction. Comparisons happen before <code>not</code>, then <code>and</code>, then <code>or</code>. If the order is not immediately clear, add parentheses to show your intention.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3</div><pre><code>result_a = 2 + 3 * 4
+result_b = (2 + 3) * 4
+print(result_a, result_b)</code></pre></div>
+          </div>
+          <p>Multiplication is performed before addition, so <code>result_a</code> is 14. Parentheses change the order for <code>result_b</code>, which is 20.</p>
+        </section>
+
+        <section>
+          <h2>A practical example</h2>
+          <p>Combine arithmetic, comparisons, and logical operators to check whether a purchase qualifies for a discount.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">operators.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7</div><pre><code>subtotal = 32.50
+has_coupon = True
+qualifies = subtotal &gt;= 30 and has_coupon
+discount_rate = 0.1
+discount_amount = subtotal * discount_rate
+print("Qualifies:", qualifies)
+print("Discount amount:", discount_amount)</code></pre></div>
+          </div>
+          <p>The comparison checks that the subtotal is at least 30, and <code>and</code> requires a coupon too. The arithmetic calculates 10% of the subtotal; for these values, the result qualifies for that discount.</p>
+        </section>
+
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><strong>Using assignment instead of comparison:</strong> <code>=</code> assigns; <code>==</code> compares.</li>
+            <li><strong>Using <code>^</code> for a power:</strong> Python uses <code>**</code> for exponentiation.</li>
+            <li><strong>Using <code>is</code> to compare numbers or strings:</strong> use <code>==</code> to compare their values; reserve <code>is</code> for object identity such as <code>value is None</code>.</li>
+            <li><strong>Forgetting that <code>/</code> can produce a decimal:</strong> use <code>//</code> when floor division is intended.</li>
+            <li><strong>Relying on precedence in a complicated expression:</strong> use parentheses to make the order clear to both Python and readers.</li>
+          </ul>
+        </section>
+
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check">✓</span><div><strong>Operators calculate and update values.</strong><p>Arithmetic and assignment operators handle common calculations and changes.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Comparisons and logic produce decisions.</strong><p>Comparison, logical, identity, and membership operators test values in different ways.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Precedence determines evaluation order.</strong><p>Use parentheses to make complex expressions easier to understand.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Lesson navigation">
+        <a class="previous" href="data-types.html">← Previous: Data Types</a>
+        <a class="next" href="conditionals.html">Next: Conditionals →</a>
+      </nav>
+    </main>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

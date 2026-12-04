@@ -1,9 +1,150 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Types — PyLearn</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/lessons.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a><nav class="topnav"><a class="active" href="../pages/tutorials.html">Tutorials</a><a href="../pages/exercises.html">Exercises</a><a href="../pages/about.html">About</a></nav><div class="top-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div></header>
-<main class="directory-page lesson-page"><p class="eyebrow">LESSON 3</p><h1>Data Types</h1><p class="lede">Python values can represent text, numbers, collections, and logical states.</p><h2>Common Types</h2><div class="code-card"><pre><code>text = "Hello"       # str
-number = 42          # int
-decimal = 3.14       # float
-items = ["a", "b"]   # list
-data = {"score": 10} # dict
-ready = True         # bool</code></pre></div><a class="next" href="operators.html">Next: Operators</a></main>
-<script src="../js/navigation.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Types — PyLearn</title>
+    <meta name="description" content="Explore Python numbers, strings, booleans, and collection data types." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lessons.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../pages/tutorials.html">Tutorials</a>
+        <a href="../pages/exercises.html">Exercises</a><a href="../pages/projects.html">Projects</a><a href="../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions"><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+    </header>
+
+    <aside class="sidebar" aria-label="Python Fundamentals course">
+      <div class="course-heading"><p>PYTHON COURSE</p><h2>Python Fundamentals</h2></div>
+      <nav class="lesson-nav" aria-label="Course lessons">
+        <a class="lesson" href="introduction.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction</strong><small>First steps</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="variables.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Variables</strong><small>Store values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson active" href="data-types.html" aria-current="page"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Data Types</strong><small>Values in Python</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="operators.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Operators</strong><small>Work with values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="conditionals.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Conditionals</strong><small>Make decisions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="loops.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Loops</strong><small>Repeat actions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="functions.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Functions</strong><small>Reusable code</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 03 OF 07</p><h1>Data Types</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">A data type describes what kind of value something is and what you can do with it. Python has types for numbers and text, as well as collections that hold multiple values.</p>
+
+        <section>
+          <h2>Numbers, text, and true-or-false values</h2>
+          <p>Use an <strong>integer</strong> (<code>int</code>) for a whole number, such as a count. A <strong>floating-point number</strong> (<code>float</code>) can represent a value with a decimal part. A <strong>string</strong> (<code>str</code>) is text inside quotes, and a <strong>Boolean</strong> (<code>bool</code>) is either <code>True</code> or <code>False</code>.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">data_types.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7<br />8</div><pre><code>students = 24
+temperature = 18.5
+city = "Oslo"
+is_open = True
+print(students, type(students))
+print(temperature, type(temperature))
+print(city, type(city))
+print(is_open, type(is_open))</code></pre></div>
+          </div>
+          <p>The numbers are not written inside quotes, so Python treats them as numeric values. The quoted city name is text, and the Boolean is written with a capital first letter. Each <code>type()</code> call reports the type of its argument.</p>
+        </section>
+
+        <section>
+          <h2>Lists and tuples</h2>
+          <p>A <strong>list</strong> stores an ordered sequence that you can change. Lists use square brackets. A <strong>tuple</strong> also stores an ordered sequence, but it is intended for values that should stay together without being changed; tuples are commonly written with parentheses.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">data_types.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>colors = ["blue", "yellow"]
+colors.append("green")
+point = (4, 7)
+print(colors[0])
+print(colors)
+print(point[1])</code></pre></div>
+          </div>
+          <p>List positions start at zero, so <code>colors[0]</code> is the first color. The <code>append()</code> method adds an item to the end of a list. A tuple supports reading an item by position too, but it cannot be changed in place like a list.</p>
+        </section>
+
+        <section>
+          <h2>Dictionaries and sets</h2>
+          <p>A <strong>dictionary</strong> (<code>dict</code>) stores pairs of keys and values. Use a key to look up its associated value. A <strong>set</strong> stores distinct values and is useful when duplicates should be removed or membership should be checked. Sets do not keep items in a defined display order.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">data_types.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>profile = {"name": "Mina", "level": 2}
+unique_scores = {8, 10, 8}
+profile["level"] = 3
+print(profile["name"])
+print(profile["level"])
+print(unique_scores)</code></pre></div>
+          </div>
+          <p>The dictionary lookup uses the key <code>"name"</code>. Updating <code>profile["level"]</code> changes the value for that key. The repeated <code>8</code> in the set appears only once. Use <code>{}</code> for an empty dictionary; an empty set is made with <code>set()</code>.</p>
+        </section>
+
+        <section>
+          <h2>Check and convert types</h2>
+          <p>The built-in <code>type()</code> function lets you inspect a value while learning or debugging. When data arrives as one type but a calculation needs another, use a conversion such as <code>int()</code>, <code>float()</code>, or <code>str()</code>. A conversion works only when the input can be interpreted as the requested type.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">data_types.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7</div><pre><code>quantity_text = "3"
+quantity = int(quantity_text)
+unit_price = float("2.50")
+total = quantity * unit_price
+print("Total:", str(total))
+print(bool(0), bool(3))
+print(bool(""), bool("False"))</code></pre></div>
+          </div>
+          <p><code>int("3")</code> converts the digit text to a whole number, and <code>float("2.50")</code> converts decimal text to a floating-point number. Then Python can multiply them. <code>str()</code> makes a value into text; <code>print()</code> can also display multiple values separated by commas. <code>bool()</code> converts a value to <code>True</code> or <code>False</code>: zero and empty values are false, while non-empty values are true, including the text <code>"False"</code>.</p>
+          <p>Conversion is not guesswork: <code>int("three")</code> raises a <code>ValueError</code> because the text does not represent an integer. To convert decimal text such as <code>"3.5"</code> to a number, convert it with <code>float()</code>, not directly with <code>int()</code>.</p>
+        </section>
+
+        <section>
+          <h2>A practical example</h2>
+          <p>Different types work together in a small order summary. A list holds item prices, a number holds the tax rate, and the total is calculated from both.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">data_types.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>item_prices = [4.50, 2.25, 3.00]
+subtotal = sum(item_prices)
+tax_rate = 0.1
+total = subtotal * (1 + tax_rate)
+order = {"items": len(item_prices), "total": total}
+print("Items:", order["items"], "Total:", order["total"])</code></pre></div>
+          </div>
+          <p><code>sum()</code> adds the values in the list, while <code>len()</code> counts them. The dictionary groups the item count and total under descriptive keys. The result combines strings and numbers for display.</p>
+        </section>
+
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><strong>Putting numbers in quotes:</strong> <code>"12"</code> is text; use <code>12</code> when you need a number.</li>
+            <li><strong>Assuming input is numeric:</strong> text entered by a user is a string and must be converted before arithmetic.</li>
+            <li><strong>Using a list where an unchangeable group is intended:</strong> choose a tuple for a fixed ordered pair such as coordinates.</li>
+            <li><strong>Expecting a set to preserve order or duplicates:</strong> sets keep distinct values, not a sequence for positional access.</li>
+            <li><strong>Confusing an empty set with an empty dictionary:</strong> <code>{}</code> creates a dictionary; <code>set()</code> creates an empty set.</li>
+            <li><strong>Converting text that is not numeric:</strong> check that text is in a suitable format before calling <code>int()</code> or <code>float()</code>.</li>
+          </ul>
+        </section>
+
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check">✓</span><div><strong>Basic values have types.</strong><p>Integers, floats, strings, and Booleans represent different kinds of information.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Collections organize multiple values.</strong><p>Lists, tuples, dictionaries, and sets each store data in a different way.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Inspect and convert when needed.</strong><p>Use <code>type()</code> to inspect and conversion functions to change compatible values.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Lesson navigation">
+        <a class="previous" href="variables.html">← Previous: Variables</a>
+        <a class="next" href="operators.html">Next: Operators →</a>
+      </nav>
+    </main>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

@@ -1,10 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conditionals — PyLearn</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/lessons.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a><nav class="topnav"><a class="active" href="../pages/tutorials.html">Tutorials</a><a href="../pages/exercises.html">Exercises</a><a href="../pages/about.html">About</a></nav><div class="top-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div></header>
-<main class="directory-page lesson-page"><p class="eyebrow">LESSON 5</p><h1>Conditionals</h1><p class="lede">Conditionals run code only when a condition is true.</p><div class="code-card"><pre><code>score = 75
-if score &gt;= 80:
-    print("Excellent")
-elif score &gt;= 60:
-    print("Passed")
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conditionals — PyLearn</title>
+    <meta name="description" content="Use Python conditionals to make decisions in your programs." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lessons.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../pages/tutorials.html">Tutorials</a>
+        <a href="../pages/exercises.html">Exercises</a><a href="../pages/projects.html">Projects</a><a href="../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions"><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+    </header>
+
+    <aside class="sidebar" aria-label="Python Fundamentals course">
+      <div class="course-heading"><p>PYTHON COURSE</p><h2>Python Fundamentals</h2></div>
+      <nav class="lesson-nav" aria-label="Course lessons">
+        <a class="lesson" href="introduction.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction</strong><small>First steps</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="variables.html"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Variables</strong><small>Store values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="data-types.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Data Types</strong><small>Values in Python</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="operators.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Operators</strong><small>Work with values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson active" href="conditionals.html" aria-current="page"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Conditionals</strong><small>Make decisions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="loops.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Loops</strong><small>Repeat actions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="functions.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Functions</strong><small>Reusable code</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header"><div><p class="eyebrow">LESSON 05 OF 07</p><h1>Conditionals</h1></div></header>
+      <article class="lesson-body">
+        <p class="lede">Programs often need to choose what to do next. A conditional lets Python run different instructions depending on whether a test is true or false.</p>
+
+        <section>
+          <h2>Make a decision with <code>if</code></h2>
+          <p>An <code>if</code> statement checks a condition. If the condition is true, Python runs the indented statements beneath it. The colon marks the beginning of that block, and consistent indentation shows which instructions belong together.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">conditionals.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3</div><pre><code>temperature = 25
+if temperature &gt; 20:
+    print("It is a warm day")</code></pre></div>
+          </div>
+          <p>The comparison <code>temperature &gt; 20</code> evaluates to true here, so Python prints the message. If the comparison is false, Python skips the indented block.</p>
+        </section>
+
+        <section>
+          <h2>Choose an alternative with <code>else</code></h2>
+          <p>Add <code>else</code> when exactly one of two paths should run. Its block runs only when the <code>if</code> condition is false. Both blocks must be indented consistently.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">conditionals.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>balance = 12
+if balance &gt;= 20:
+    print("You can buy the book")
 else:
-    print("Try again")</code></pre></div><a class="next" href="loops.html">Next: Loops</a></main>
-<script src="../js/navigation.js"></script></body></html>
+    print("Save a little more")</code></pre></div>
+          </div>
+          <p>Because the balance is less than 20, Python skips the first message and runs the <code>else</code> block.</p>
+        </section>
+
+        <section>
+          <h2>Check several cases with <code>elif</code></h2>
+          <p>Use <code>elif</code> (“else if”) to test another condition when the earlier one was false. Python checks the branches from top to bottom and runs only the first matching block. An optional <code>else</code> can handle everything not matched above.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">conditionals.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7</div><pre><code>score = 76
+if score &gt;= 90:
+    print("Grade: A")
+elif score &gt;= 70:
+    print("Grade: B")
+else:
+    print("Keep practicing")</code></pre></div>
+          </div>
+          <p>The first test is false, then the second test is true, so the program prints <code>Grade: B</code>. Put more specific or higher-threshold tests first so an earlier branch does not catch cases meant for a later one.</p>
+        </section>
+
+        <section>
+          <h2>Combine conditions with logical operators</h2>
+          <p>Use <code>and</code> when all conditions must be true, <code>or</code> when at least one must be true, and <code>not</code> to reverse a condition. These make a single branch handle a rule with more than one requirement.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">conditionals.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>age = 17
+has_permission = True
+if age &gt;= 16 and has_permission:
+    print("You may join the trip")
+else:
+    print("You cannot join yet")</code></pre></div>
+          </div>
+          <p>Both parts of the condition must be true to print the first message. With <code>or</code>, either part could be true. Use parentheses around grouped conditions when that makes the rule easier to read.</p>
+        </section>
+
+        <section>
+          <h2>Use a nested conditional</h2>
+          <p>A nested conditional is an <code>if</code> statement inside another conditional block. It is useful when a second decision only matters after the first one succeeds. Keep nesting shallow when possible so the path through the program stays easy to follow.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">conditionals.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</div><pre><code>is_member = True
+purchase_total = 42
+if is_member:
+    if purchase_total &gt;= 30:
+        print("Discount applied")
+    else:
+        print("Add more to qualify")
+else:
+    print("Membership required")</code></pre></div>
+          </div>
+          <p>Python checks the purchase total only for members. The inner <code>if</code> and <code>else</code> are indented one level farther because they are part of the outer member check.</p>
+        </section>
+
+        <section>
+          <h2>A practical example</h2>
+          <p>This shipping example uses a string choice, a numeric comparison, and logical operators to choose an appropriate message.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">conditionals.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6<br />7<br />8</div><pre><code>order_total = 38
+express_delivery = False
+if order_total &gt;= 35 and not express_delivery:
+    print("Free standard shipping")
+elif order_total &gt;= 35 and express_delivery:
+    print("Express shipping is available")
+else:
+    print("Standard shipping fee applies")</code></pre></div>
+          </div>
+          <p>The first branch applies when the order reaches 35 and express delivery was not requested. If the order qualifies but express delivery was selected, the next branch runs. Otherwise, the final branch gives the standard message.</p>
+        </section>
+
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><strong>Forgetting the colon:</strong> put <code>:</code> after <code>if</code>, <code>elif</code>, and <code>else</code> headers.</li>
+            <li><strong>Incorrect indentation:</strong> indent each block consistently; nested blocks need one additional level.</li>
+            <li><strong>Using <code>=</code> in a condition:</strong> use <code>==</code> to compare values.</li>
+            <li><strong>Putting branches in the wrong order:</strong> Python runs the first matching branch, so test the most specific cases first.</li>
+            <li><strong>Combining conditions without the intended grouping:</strong> use parentheses to make complex <code>and</code>/<code>or</code> rules clear.</li>
+          </ul>
+        </section>
+
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check">✓</span><div><strong><code>if</code> runs a block when its condition is true.</strong><p>Use a colon and indentation to mark the block.</p></div></li>
+            <li><span class="check">✓</span><div><strong><code>elif</code> and <code>else</code> add alternative paths.</strong><p>Python runs the first matching branch and then skips the remaining branches.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Logical operators combine tests.</strong><p>Use <code>and</code>, <code>or</code>, and <code>not</code> to express multi-part rules.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Lesson navigation">
+        <a class="previous" href="operators.html">← Previous: Operators</a>
+        <a class="next" href="loops.html">Next: Loops →</a>
+      </nav>
+    </main>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

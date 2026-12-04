@@ -14,19 +14,26 @@ function initializePage() {
     });
   }
 
-  const copyButton = document.getElementById("copyCode");
-  if (copyButton) {
-    copyButton.addEventListener("click", async () => {
-      const code = 'print("Hello, Python!")';
-      try {
-        await navigator.clipboard.writeText(code);
-        copyButton.querySelector("span").textContent = "Copied";
-      } catch {
-        copyButton.querySelector("span").textContent = "Copy failed";
-      }
-      window.setTimeout(() => {
-        copyButton.querySelector("span").textContent = "Copy";
-      }, 1400);
+  const copyButtons = document.querySelectorAll(".copy-button");
+  if (copyButtons.length) {
+    copyButtons.forEach((copyButton) => {
+      copyButton.addEventListener("click", async () => {
+        const code = copyButton.closest(".code-card")?.querySelector(".editor code");
+        const copyLabel = copyButton.querySelector("span");
+        if (!code || !copyLabel) {
+          throw new Error("Copy buttons must belong to a code card with a code sample.");
+        }
+
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          copyLabel.textContent = "Copied";
+        } catch {
+          copyLabel.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          copyLabel.textContent = "Copy";
+        }, 1400);
+      });
     });
   }
 

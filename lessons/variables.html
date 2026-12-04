@@ -1,6 +1,153 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Variables — PyLearn</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/lessons.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a><nav class="topnav"><a class="active" href="../pages/tutorials.html">Tutorials</a><a href="../pages/exercises.html">Exercises</a><a href="../pages/about.html">About</a></nav><div class="top-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div></header>
-<main class="directory-page lesson-page"><p class="eyebrow">LESSON 2</p><h1>Variables</h1><p class="lede">Variables store values that can be reused throughout a program.</p><h2>Example</h2><div class="code-card"><pre><code>name = "Python"
-age = 30
-print(name, age)</code></pre></div><h2>Key Concept</h2><p>Use a descriptive name and assign a value with <code>=</code>.</p><a class="next" href="data-types.html">Next: Data Types</a></main>
-<script src="../js/navigation.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variables — PyLearn</title>
+    <meta name="description" content="Learn how Python variables store, name, and update values." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lessons.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a class="active" href="../pages/tutorials.html">Tutorials</a>
+        <a href="../pages/exercises.html">Exercises</a>
+        <a href="../pages/projects.html">Projects</a>
+        <a href="../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Python Fundamentals course">
+      <div class="course-heading">
+        <p>PYTHON COURSE</p>
+        <h2>Python Fundamentals</h2>
+      </div>
+      <nav class="lesson-nav" aria-label="Course lessons">
+        <a class="lesson" href="introduction.html"><span class="lesson-number">1</span><span class="lesson-copy"><strong>Introduction</strong><small>First steps</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson active" href="variables.html" aria-current="page"><span class="lesson-number">2</span><span class="lesson-copy"><strong>Variables</strong><small>Store values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="data-types.html"><span class="lesson-number">3</span><span class="lesson-copy"><strong>Data Types</strong><small>Values in Python</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="operators.html"><span class="lesson-number">4</span><span class="lesson-copy"><strong>Operators</strong><small>Work with values</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="conditionals.html"><span class="lesson-number">5</span><span class="lesson-copy"><strong>Conditionals</strong><small>Make decisions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="loops.html"><span class="lesson-number">6</span><span class="lesson-copy"><strong>Loops</strong><small>Repeat actions</small></span><span class="lesson-dot"></span></a>
+        <a class="lesson" href="functions.html"><span class="lesson-number">7</span><span class="lesson-copy"><strong>Functions</strong><small>Reusable code</small></span><span class="lesson-dot"></span></a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="lesson-header">
+        <div><p class="eyebrow">LESSON 02 OF 07</p><h1>Variables</h1></div>
+      </header>
+      <article class="lesson-body">
+        <p class="lede">Variables give values useful names so a program can remember information, use it again, and update it as work progresses.</p>
+
+        <section>
+          <h2>What is a variable?</h2>
+          <p>A variable is a name that refers to a value in your program. You can think of it as a label attached to information. For example, instead of repeating a person's name throughout a program, store it once in <code>name</code> and refer to that name later.</p>
+          <p>In Python, create a variable with an assignment: write the name, an equals sign, and the value. The equals sign (<code>=</code>) assigns the value on its right to the name on its left; it does not ask whether the two sides are equal.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">variables.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3</div><pre><code>name = "Mina"
+age = 14
+print(name, "is", age, "years old")</code></pre></div>
+          </div>
+          <p>Python stores the text <code>"Mina"</code> under <code>name</code> and the whole number <code>14</code> under <code>age</code>. The <code>print()</code> call reads both values and displays them.</p>
+        </section>
+
+        <section>
+          <h2>Choose clear, valid names</h2>
+          <p>A good variable name describes what its value means. Python variable names are case-sensitive, may contain letters, digits, and underscores, and cannot begin with a digit. Names cannot contain spaces or punctuation such as hyphens, and Python keywords such as <code>if</code> and <code>for</code> are reserved.</p>
+          <p>For ordinary variables, Python programmers commonly use <em>snake_case</em>: lowercase words separated by underscores. This is a convention, not a syntax requirement. Descriptive names are easier to understand than short names such as <code>x</code>, except when a short name has a clear local meaning such as a coordinate.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">variables.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3</div><pre><code>first_name = "Mina"
+items_in_cart = 3
+MAX_ATTEMPTS = 5</code></pre></div>
+          </div>
+          <p><code>first_name</code> and <code>items_in_cart</code> follow the usual snake_case convention. Uppercase names such as <code>MAX_ATTEMPTS</code> are often used for values intended to stay constant; Python does not prevent them from being reassigned.</p>
+        </section>
+
+        <section>
+          <h2>Reassigning and updating variables</h2>
+          <p>A variable can be assigned a new value later. The previous value is replaced for that name. An assignment can also use the current value to calculate the next one.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">variables.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>score = 0
+score = score + 10
+score += 5
+print(score)
+score = "complete"</code></pre></div>
+          </div>
+          <p>After the first two updates, <code>score</code> is <code>10</code>; <code>score += 5</code> adds five more. Python lets a name refer to a value of a different type later, as the final assignment shows, but keeping one variable for one kind of information usually makes programs clearer.</p>
+        </section>
+
+        <section>
+          <h2>Assigning several variables</h2>
+          <p>You can assign values to several names in one statement. Matching names and values are assigned from left to right. You can also give multiple names the same starting value.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">variables.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5<br />6</div><pre><code>width, height = 8, 5
+start_x = start_y = 0
+red, green, blue = 255, 128, 0
+first, second = "A", "B"
+first, second = second, first
+print(width * height, first, second)</code></pre></div>
+          </div>
+          <p>The first line assigns two different values, while the second assigns the same starting value to two names. The fifth line swaps the values of <code>first</code> and <code>second</code> without needing a temporary variable. The final output is <code>40 B A</code>.</p>
+        </section>
+
+        <section>
+          <h2>A practical example</h2>
+          <p>Variables make calculations easier to follow and change. This example calculates the price of several items and adds a delivery fee.</p>
+          <div class="code-card">
+            <div class="code-toolbar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="file-name">variables.py <span class="code-language">Python</span></span><button class="copy-button" type="button" aria-label="Copy Python code"><span>Copy</span></button></div>
+            <div class="editor"><div class="line-numbers" aria-hidden="true">1<br />2<br />3<br />4<br />5</div><pre><code>price_each = 4.50
+quantity = 3
+delivery_fee = 2.00
+total = price_each * quantity + delivery_fee
+print("Total:", total)</code></pre></div>
+          </div>
+          <p>Each name explains its role in the calculation. If the quantity changes, update that variable and the total is calculated from the new value. The result is <code>Total: 15.5</code>.</p>
+        </section>
+
+        <section>
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><strong>Using <code>=</code> when you mean “is equal to”:</strong> use <code>=</code> to assign a value; use <code>==</code> to compare values in a condition.</li>
+            <li><strong>Starting a name with a digit or using a space:</strong> choose a name such as <code>lesson_score</code> instead of <code>2score</code> or <code>lesson score</code>.</li>
+            <li><strong>Changing capitalization accidentally:</strong> <code>total</code> and <code>Total</code> are different names.</li>
+            <li><strong>Reading a name before assigning it:</strong> assign a value before using the variable.</li>
+            <li><strong>Using a keyword as a name:</strong> choose another descriptive name instead of reserved words such as <code>class</code> or <code>if</code>.</li>
+          </ul>
+        </section>
+
+        <section class="key-concepts">
+          <h2>Summary</h2>
+          <ul>
+            <li><span class="check">✓</span><div><strong>Assignment stores a value under a name.</strong><p>Use <code>name = value</code> to create or update a variable.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Choose names that are valid and descriptive.</strong><p>Use lowercase snake_case for most variables and avoid Python keywords.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Multiple assignment can make related updates concise.</strong><p>Python supports assigning several names and swapping values in one statement.</p></div></li>
+          </ul>
+        </section>
+      </article>
+      <nav class="lesson-footer" aria-label="Lesson navigation">
+        <a class="previous" href="introduction.html">← Previous: Introduction</a>
+        <a class="next" href="data-types.html">Next: Data Types →</a>
+      </nav>
+    </main>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

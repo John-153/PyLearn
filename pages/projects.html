@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Projects — PyLearn</title>
+    <meta
+      name="description"
+      content="Build Python skills with project ideas for beginner, intermediate, and advanced learners."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lessons.css" />
+  </head>
+  <body class="projects-page">
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="PyLearn home">
+        <span class="brand-mark">&gt;_</span>
+        <span>PyLearn</span>
+      </a>
+      <nav class="topnav" id="primary-navigation" aria-label="Primary navigation">
+        <a href="../pages/tutorials.html">Tutorials</a>
+        <a href="../pages/exercises.html">Exercises</a>
+        <a class="active" href="projects.html" aria-current="page">Projects</a>
+        <a href="../pages/about.html">About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="projects-main">
+      <section class="projects-intro">
+        <p class="eyebrow"><span class="hero-spark"></span> LEARN BY BUILDING</p>
+        <h1>Python <span>Projects</span></h1>
+        <p>Turn what you learn into something useful. Pick a project for your current level, build a small first version, then try a stretch goal.</p>
+      </section>
+
+      <nav class="project-level-nav" aria-label="Project difficulty">
+        <a href="#beginner-projects"><span>01</span> Beginner</a>
+        <a href="#intermediate-projects"><span>02</span> Intermediate</a>
+        <a href="#advanced-projects"><span>03</span> Advanced</a>
+      </nav>
+
+      <section class="project-level" id="beginner-projects" aria-labelledby="beginner-title">
+        <div class="project-level-heading">
+          <p class="eyebrow">START HERE</p>
+          <h2 id="beginner-title">Beginner</h2>
+          <p>Practice the fundamentals with small programs and clear results.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 01</span><span class="project-mark project-mark-blue" aria-hidden="true">Aa</span></div>
+            <h3>Mad Libs Story</h3>
+            <p>Ask for a few words, such as a name, place, and adjective, then place them into a short story.</p>
+            <p class="project-skills"><strong>Practice:</strong> input, strings, variables</p>
+            <p class="project-first-step"><strong>First step</strong> Write a short story with three blank spots and fill them from user input.</p>
+            <details><summary>Try a stretch goal</summary><p>Let the player choose from several story templates and replay without restarting the program.</p></details>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 02</span><span class="project-mark project-mark-yellow" aria-hidden="true">%</span></div>
+            <h3>Tip Calculator</h3>
+            <p>Calculate a tip and split a restaurant bill between a chosen number of people.</p>
+            <p class="project-skills"><strong>Practice:</strong> numbers, type conversion, arithmetic</p>
+            <p class="project-first-step"><strong>First step</strong> Convert the bill amount and tip percentage from text, then calculate the total.</p>
+            <details><summary>Try a stretch goal</summary><p>Offer a few preset tip percentages and show how much each person owes.</p></details>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 03</span><span class="project-mark project-mark-mix" aria-hidden="true">?</span></div>
+            <h3>Multiple-Choice Quiz</h3>
+            <p>Ask a set of questions, check each answer, and show the player's final score.</p>
+            <p class="project-skills"><strong>Practice:</strong> lists, conditionals, score tracking</p>
+            <p class="project-first-step"><strong>First step</strong> Start with three questions and increase the score when an answer is correct.</p>
+            <details><summary>Try a stretch goal</summary><p>Give feedback after every answer and let the player choose a quiz category.</p></details>
+          </article>
+        </div>
+      </section>
+
+      <section class="project-level" id="intermediate-projects" aria-labelledby="intermediate-title">
+        <div class="project-level-heading">
+          <p class="eyebrow">PUT CONCEPTS TOGETHER</p>
+          <h2 id="intermediate-title">Intermediate</h2>
+          <p>Combine functions, collections, and program flow to solve larger problems.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 04</span><span class="project-mark project-mark-blue" aria-hidden="true">✓</span></div>
+            <h3>Command-Line To-Do List</h3>
+            <p>Create tasks, list them, mark them complete, and remove tasks through a simple text menu.</p>
+            <p class="project-skills"><strong>Practice:</strong> lists, loops, functions</p>
+            <p class="project-first-step"><strong>First step</strong> Store tasks in a list and write a function that prints each one with a number.</p>
+            <details><summary>Try a stretch goal</summary><p>Save tasks to a local file so they are still there when the program starts again.</p></details>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 05</span><span class="project-mark project-mark-yellow" aria-hidden="true">$</span></div>
+            <h3>Personal Expense Tracker</h3>
+            <p>Record expenses with an amount, date, and category, then calculate totals by category.</p>
+            <p class="project-skills"><strong>Practice:</strong> dictionaries, functions, file handling</p>
+            <p class="project-first-step"><strong>First step</strong> Represent each expense as a dictionary and keep the records in a list.</p>
+            <details><summary>Try a stretch goal</summary><p>Read and write CSV data, then report the largest expense and monthly totals.</p></details>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 06</span><span class="project-mark project-mark-mix" aria-hidden="true">_</span></div>
+            <h3>Word-Guessing Game</h3>
+            <p>Let a player guess letters in a hidden word, keeping track of correct guesses and attempts.</p>
+            <p class="project-skills"><strong>Practice:</strong> strings, sets, loops, conditionals</p>
+            <p class="project-first-step"><strong>First step</strong> Choose one word and display which letters have been guessed so far.</p>
+            <details><summary>Try a stretch goal</summary><p>Choose a random word from a list and add a limited number of incorrect guesses.</p></details>
+          </article>
+        </div>
+      </section>
+
+      <section class="project-level" id="advanced-projects" aria-labelledby="advanced-title">
+        <div class="project-level-heading">
+          <p class="eyebrow">DESIGN A COMPLETE TOOL</p>
+          <h2 id="advanced-title">Advanced</h2>
+          <p>Plan a larger program with external data, robust error handling, or multiple components.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 07</span><span class="project-mark project-mark-blue" aria-hidden="true">API</span></div>
+            <h3>Public API Explorer</h3>
+            <p>Request information from a public API, parse its JSON response, and present selected details clearly.</p>
+            <p class="project-skills"><strong>Practice:</strong> HTTP requests, JSON, error handling</p>
+            <p class="project-first-step"><strong>First step</strong> Pick a public API and identify one small piece of information to display.</p>
+            <details><summary>Try a stretch goal</summary><p>Cache recent results, validate user input, and handle timeouts or unavailable services gracefully.</p></details>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 08</span><span class="project-mark project-mark-yellow" aria-hidden="true">▥</span></div>
+            <h3>Data Analysis Report</h3>
+            <p>Explore a CSV dataset, calculate useful summaries, and create visualizations that explain what you find.</p>
+            <p class="project-skills"><strong>Practice:</strong> CSV files, data analysis, visualization</p>
+            <p class="project-first-step"><strong>First step</strong> Choose a dataset, ask one question about it, and calculate the values needed to answer.</p>
+            <details><summary>Try a stretch goal</summary><p>Compare groups or time periods and produce a repeatable report from a new input file.</p></details>
+          </article>
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">PROJECT 09</span><span class="project-mark project-mark-mix" aria-hidden="true">{ }</span></div>
+            <h3>Task-Tracking Web API</h3>
+            <p>Design an API for creating, viewing, updating, and deleting tasks, with persistent storage.</p>
+            <p class="project-skills"><strong>Practice:</strong> web APIs, databases, validation, testing</p>
+            <p class="project-first-step"><strong>First step</strong> Define the task fields and decide what each API operation should accept and return.</p>
+            <details><summary>Try a stretch goal</summary><p>Add user accounts, automated tests, and clear handling for invalid requests and missing tasks.</p></details>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="projects-footer">
+      <a class="brand" href="../index.html" aria-label="PyLearn home"><span class="brand-mark">&gt;_</span><span>PyLearn</span></a>
+      <p>Choose a small first version, then keep improving it.</p>
+      <a href="tutorials.html">Back to tutorials <span aria-hidden="true">→</span></a>
+    </footer>
+    <script src="../js/navigation.js"></script>
+  </body>
+</html>
